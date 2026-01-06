@@ -1,0 +1,607 @@
+/* --- INÍCIO DO ARQUIVO style.css --- */
+
+:root {
+    --primary-color: #722F37; /* Vinho Borgonha */
+    --accent-color: #C5A059;  /* Dourado Metálico */
+    --text-color: #444444;    /* Cinza Quente */
+    --light-bg: #f9f7f4;      /* Off-white Creme */
+    --white: #ffffff;         /* Branco Puro */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: var(--text-color);
+    line-height: 1.7;
+    background-color: var(--white);
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Merriweather', serif;
+    color: var(--primary-color);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-padding {
+    padding: 90px 0;
+}
+
+.bg-light {
+    background-color: var(--light-bg);
+}
+
+.center {
+    text-align: center;
+}
+
+/* --- HEADER & NAVEGAÇÃO --- */
+
+header {
+    background-color: var(--white);
+    box-shadow: 0 4px 25px rgba(114, 47, 55, 0.08);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    
+    /* Mantido 140px conforme solicitado anteriormente */
+    height: 170px; 
+    
+    display: flex;
+    align-items: center;
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- CONFIGURAÇÃO DA LOGO (IMAGEM + TEXTO) --- */
+.logo-area {
+    display: flex;
+    align-items: center;
+    
+    /* ALTERAÇÃO: Aumentado espaço entre a Imagem e o H1 */
+    gap: 30px; 
+    
+    text-decoration: none;
+}
+
+/* Tamanho da Imagem no Header */
+.header-logo-img {
+    /* Ajustado para 115px. 
+       OBS: Como o header tem 140px, 115px é o tamanho máximo seguro 
+       para não cortar a imagem nem estourar o cabeçalho.
+    */
+    max-height: 350px;       
+    width: auto;
+    margin-top: -10px;
+}
+
+/* Bloco de Texto (H1 + Span) */
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.logo-text h1 {
+    font-size: 1.4rem; /* Aumentei um pouco mais */
+    color: var(--accent-color); /* Dourado */
+    margin: 0;
+    line-height: 1.1;
+    font-weight: 700;
+}
+
+.logo-text span {
+    font-size: 0.85rem;
+    color: var(--primary-color); /* Vinho */
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* --- MENU (NAV) --- */
+.nav-links {
+    display: flex;
+    align-items: center;
+    
+    /* ALTERAÇÃO: Aumentado drasticamente para separar bem os itens */
+    gap: 50px; 
+    
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    list-style: none;
+}
+
+.nav-links a {
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    color: var(--primary-color);
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+}
+
+.nav-links a:hover {
+    color: var(--accent-color);
+}
+
+/* Botão de Contato no Header */
+.btn-contato {
+    background-color: var(--accent-color);
+    color: var(--white) !important;
+    padding: 14px 35px; /* Botão um pouco maior */
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(197, 160, 89, 0.25);
+    
+    /* ALTERAÇÃO: Margem extra para afastar o botão dos links de texto */
+    margin-left: 30px;
+}
+
+.btn-contato:hover {
+    background-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+/* Menu Burger (Mobile) */
+.burger {
+    display: none;
+    cursor: pointer;
+}
+
+.burger div {
+    width: 25px;
+    height: 3px;
+    background-color: var(--primary-color);
+    margin: 5px;
+    transition: all 0.3s ease;
+}
+
+/* --- HERO SECTION (FUNDO COM IMAGEM DA THEMIS) --- */
+.hero {
+    height: 100vh;
+    
+    /* Aqui está a imagem da Themis com o gradiente vinho por cima para o texto aparecer */
+    background: linear-gradient(rgba(80, 30, 35, 0.85), rgba(114, 47, 55, 0.8)), url('https://images.unsplash.com/photo-1589578527966-fdac0f44566c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+    
+    background-size: cover;      /* Faz a imagem cobrir toda a tela */
+    background-position: center; /* Centraliza a imagem */
+    background-attachment: fixed; /* Efeito parallax (a imagem fica fixa ao rolar) */
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white);
+    margin-top: 0;
+}
+
+.hero-content {
+    max-width: 800px;
+    padding: 20px;
+    /* Padding maior para compensar o header de 140px */
+    padding-top: 70px; 
+}
+
+.hero-content h2 {
+    font-size: 3rem;
+    color: var(--white);
+    margin-bottom: 25px;
+    font-weight: 700;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    margin-bottom: 45px;
+    opacity: 0.95;
+    font-weight: 300;
+}
+
+.btn-hero {
+    background-color: var(--accent-color);
+    color: var(--white);
+    padding: 18px 45px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.btn-hero:hover {
+    background-color: var(--white);
+    color: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+/* --- SOBRE A ADVOGADA --- */
+.about-container {
+    display: flex;
+    gap: 70px;
+    align-items: center;
+}
+
+.about-img {
+    flex: 1;
+}
+
+.about-img img {
+    width: 100%;
+    border-radius: 20px;
+}
+
+.about-text {
+    flex: 1.2;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.oab {
+    font-weight: 600;
+    color: var(--accent-color);
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.credentials {
+    margin-top: 35px;
+}
+
+.credentials li {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+}
+
+.credentials li i {
+    color: var(--accent-color);
+    margin-right: 12px;
+}
+
+/* --- ÁREAS DE ATUAÇÃO --- */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 35px;
+    margin-top: 50px;
+}
+
+.service-card {
+    background: var(--white);
+    padding: 45px 35px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+    transition: all 0.4s ease;
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(197, 160, 89, 0.2);
+    border-color: rgba(197, 160, 89, 0.4);
+}
+
+.service-card h4 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+.service-card p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.service-card ul {
+    margin-top: 25px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.service-card ul li {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    font-size: 0.95rem;
+}
+
+.service-card ul li::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent-color);
+    border-radius: 50%;
+    margin-right: 12px;
+    margin-top: 8px;
+    flex-shrink: 0;
+}
+
+/* --- 1. DIMINUIR A ALTURA DO FOOTER --- */
+footer {
+    background-color: #3d191d;;
+    color: #e0e0e0;
+    
+    /* ALTERAÇÃO: Reduzido de 80px para 30px para ficar mais compacto */
+    padding-top: 30px; 
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 50px;
+    
+    /* ALTERAÇÃO: Reduzido de 60px para 20px */
+    padding-bottom: 20px; 
+}
+
+/* --- 2. POSICIONAR LOGO MAIS À ESQUERDA E AJUSTAR TAMANHO --- */
+.footer-logo-img {
+    /* Tamanho grande, mas equilibrado (500px quebraria o layout) */
+    max-height: 400px; 
+    
+    width: auto;
+    display: block;
+    
+    /* Puxa a logo para a esquerda (fora do alinhamento padrão) */
+    margin-left: -85px; 
+    
+    /* Se quiser que ela "suba" um pouco para fora do footer, mantenha negativo */
+    margin-top: -100px; 
+    
+    margin-bottom: -60px;
+    
+    /* Garante que não tenha margem direita atrapalhando */
+    margin-right: auto; 
+}
+
+.footer-col h3 {
+    color: var(--white);
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.footer-col p {
+    margin-bottom: 15px;
+}
+
+/* Ícones de Contato */
+.social-links {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transition: all 0.4s ease;
+}
+
+.social-links a img {
+    width: 20px;
+    opacity: 0.9;
+    transition: all 0.4s ease;
+}
+
+.social-links a:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    transform: translateY(-3px);
+}
+
+.social-links a:hover img {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.footer-bottom {
+    background-color: #4b1d22;
+    padding: 20px 0;
+    font-size: 0.85rem;
+    color: #b0b0b0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.developer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.developer img {
+    height: 25px;
+}
+
+/* --- RESPONSIVO --- */
+
+/* Tablet e Telas Médias */
+@media screen and (max-width: 960px) {
+    .nav-links { gap: 20px; }
+    .nav-links a { font-size: 0.8rem; }
+    /* Ajuste para telas médias: remove a margem extra do botão para caber */
+    .btn-contato { margin-left: 10px; padding: 10px 20px; }
+}
+
+/* --- RESPONSIVO (TABLET E CELULAR) --- */
+
+/* Tablet (Telas médias) */
+@media screen and (max-width: 960px) {
+    .nav-links { gap: 20px; }
+    .nav-links a { font-size: 0.8rem; }
+    .btn-contato { margin-left: 10px; padding: 10px 20px; }
+    
+    /* Ajuste suave da logo do footer no tablet */
+    .footer-logo-img { margin-left: -20px; max-height: 300px; }
+}
+
+/* Celular (Telas pequenas) */
+@media screen and (max-width: 768px) {
+    
+    /* 1. Ajuste do Header para Mobile */
+    header {
+        height: 200px; /* Altura reduzida para mobile (Desktop é 170px) */
+        padding: 0 15px;
+    }
+
+    .container {
+        padding: 0 20px;
+    }
+
+    /* 2. Logo do Header no Mobile */
+    .logo-area {
+        gap: 10px;
+        height: 100%; /* Garante alinhamento vertical */
+    }
+
+    .header-logo-img { 
+        max-height: 300px; /* Tamanho ideal para header de 100px */
+        margin-top: 0;    /* Remove o ajuste negativo do desktop */
+    }
+    
+    /* Esconde textos da logo se houver algum sobrando */
+    .logo-text h1 { font-size: 1rem; }
+    .logo-text span { font-size: 0.65rem; }
+
+    /* 3. Menu Hambúrguer */
+    .burger { 
+        display: block; 
+        z-index: 1001; /* Garante que fique acima de tudo */
+    }
+
+    /* 4. Menu Lateral (Gaveta) */
+    .nav-links {
+        position: fixed; /* Mudado de absolute para fixed para rolar junto */
+        right: 0;
+        height: calc(100vh - 100px); /* Altura total menos o header */
+        top: 100px; /* DEVE ser igual a altura do header mobile */
+        
+        background-color: var(--white);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start; /* Itens no topo */
+        
+        padding-top: 40px; 
+        width: 100%; /* Ocupa largura total para facilitar o toque */
+        max-width: 300px; /* Mas limita a 300px para não ficar gigante */
+        
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        gap: 25px; /* Espaçamento vertical entre os itens do menu */
+        border-top: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .nav-links a {
+        font-size: 1.1rem;
+        margin: 0;
+    }
+    
+    .btn-contato {
+        margin: 10px 0 0 0; /* Remove margem lateral e dá espaço topo */
+        width: 80%;
+        text-align: center;
+    }
+
+    /* Classe ativada via JavaScript */
+    .nav-active { 
+        transform: translateX(0%); 
+    }
+
+    /* 5. Ajustes Gerais de Seção */
+    .hero-content h2 { font-size: 2rem; }
+    .about-container { flex-direction: column; }
+    .section-padding { padding: 60px 0; }
+
+    /* 6. Footer e Logo do Footer (CRUCIAL) */
+    .footer-content { 
+        text-align: center; 
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-logo-img {
+        /* RESET TOTAL das configurações de Desktop */
+        max-height: 370px; /* Tamanho bom para celular, 400px é demais */
+        
+        /* Zera as margens negativas que usamos no PC */
+        margin-left: 0; 
+        margin-top: 0;
+        margin-right: 0;
+        margin-bottom: 0;
+        
+        
+        /* Centraliza a imagem */
+        margin: 0 auto 20px auto; 
+    }
+
+    .social-links { 
+        justify-content: center; 
+        margin-top: 15px;
+    }
+    
+    .footer-flex { 
+        flex-direction: column; 
+        gap: 15px; 
+        text-align: center; 
+    }
+}
+
+/* Animação Burger */
+.toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
+.toggle .line2 { opacity: 0; }
+.toggle .line3 { transform: rotate(45deg) translate(-5px, -6px); }
